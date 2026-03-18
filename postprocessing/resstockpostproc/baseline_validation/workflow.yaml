@@ -1,0 +1,88 @@
+# Baseline Validation Workflow Configuration
+# ===========================================
+# This file defines the configuration for baseline validation plots
+
+# BuildStock Data Source
+# ----------------------
+workgroup: rescore
+
+data_sources:
+  # - db_name: buildstock_sdr
+  #   table_name: resstock_2024_amy2018_release_2
+  #   name: resstock_2024
+  #   db_schema: resstock_oedi_vu
+  - db_name: buildstock_sdr
+    table_name: resstock_amy2018_r1_2025
+    name: resstock_2025
+    db_schema: resstock_oedi_new
+
+
+
+reference_years:
+  eia:
+    - 2018
+    # - 2020
+  recs:
+    - 2020
+
+plots:
+  plot_types:
+    - recs
+
+  aggregation_levels:
+    - state
+    - eiaid
+
+  output_formats:
+    - html
+    - csv
+    # - svg
+    # - parquet
+
+# Quantities to Generate
+# ----------------------
+# List of quantities to generate comparison plots for.
+# If empty or not specified, all quantities will be generated.
+# To generate plots for only a subset of quantities, list them here.
+quantities:
+  - All Enduses
+  - Number of dwelling units
+  - Electricity Total
+  - Natural Gas Total
+  - Electricity Space Cooling
+  - Electricity Space Heating
+  - Electricity Water Heating
+  - Natural Gas Space Heating
+  - Natural Gas Water Heating
+  - Electricity Plug Load
+  - Electricity Refrigerator
+  - Electricity Lighting
+  - Electricity Television
+  - Electricity Clothes Dryer
+  - Electricity Cooling Fan Pumps
+  - Electricity Heating Fans Pumps
+  - Electricity Freezer
+  - Electricity Cooking
+  - Electricity Pool Pumps
+  - Electricity Ceiling Fan
+  - Electricity Dishwasher
+  - Electricity Clothes Washer
+  - Electricity Pool Heater
+  - Electricity EV Charging
+  - Natural Gas Cooking
+  - Natural Gas Pool Heater
+  - Natural Gas Clothes Dryer
+  - Propane Total
+  - Propane Space Heating
+  - Propane Water Heating
+  - Propane Cooking
+  - Propane Clothes Dryer
+  - Fuel Oil Total
+  - Fuel Oil Space Heating
+  - Fuel Oil Water Heating
+
+# Output Configuration
+# --------------------
+output:
+  output_dir: ~/Documents/baseline_validation_outputs
+  run_name: baseline_val
